@@ -13,7 +13,7 @@ static int erro(void);
 
 ID_ESTUFA       EST-[A-Z]{2}[0-9]{2}
 CAND_ESTUFA     EST-[A-Za-z0-9_]*
-INTEIRO         (0|[1-9][0-9]*)
+INT         (0|[1-9][0-9]*)
 CANDIDATO       [A-Za-z0-9_]+
 
 CONT            [\x80-\xBF]
@@ -47,7 +47,7 @@ UTF8            ({UTF8_2}|{UTF8_3}|{UTF8_4})
 
     /* Identificadores e inteiros */
 {ID_ESTUFA}       return ID_ESTUFA;
-{INTEIRO}         return INTEIRO;
+{INT}         return INTEIRO;
 
     /* Operadores relacionais */
 "<="              return MENOR_IGUAL;
