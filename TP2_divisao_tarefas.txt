@@ -3,34 +3,31 @@
  Divisao de tarefas por 3 elementos
 ==============================================================
 
-ESTADO ATUAL
-- O repositorio so tem o TP1 (scanner FLEX, 12 testes, README, relatorio .docx) e o PDF do enunciado do TP2.
-- O TP2 ainda nao esta feito: nao existe .y, parser nem testes novos.
-- O scanner do TP1 tem de ser adaptado e os testes/README/relatorio refeitos.
-
-O QUE MUDA NO SCANNER (resumo)
-- Hifen fora de EST- passa a ser sempre MENOS (10-2 -> INTEIRO MENOS INTEIRO).
-- Novos tokens: PROGRAMA, MAIS, MENOS, VEZES.
-- Candidato "EST-": consumir EST-[A-Za-z0-9_]*; so e valido se for exatamente EST-AA01.
-- Restantes candidatos: [A-Za-z0-9_]+ (sem hifen), palavra reservada ou inteiro, senao erro.
-- O main() passa para o parser; o scanner devolve tokens ao BISON (yylval, return TOKEN).
-- Acrescentar %option nounput noinput (elimina os warnings do -Wall).
+ESTADO EM 10/12/2026 (scanner 197cdf1)
+- Scanner adaptado. Passaram 100 verificacoes locais com um cabecalho
+  temporario gerado pelo BISON. Estes testes nao fazem parte da entrega.
+- Faltam o parser, o programa principal e a integracao no Makefile.
+- Os 15 pares .gs/.esp existentes verificam a saida lexical anterior.
+  Falta preparar os testes do TP2, o README e o relatorio.
 
 --------------------------------------------------------------
- 1. CONTRATO COMUM (fazer os 3 juntos, ~1 hora, ANTES de comecar)
+ 1. CONTRATO COMUM
 --------------------------------------------------------------
-[ ] Nomes dos tokens: os do TP1 + PROGRAMA, MAIS, MENOS, VEZES
-[ ] Formato das mensagens (os .esp dependem disto):
-      ERRO lexical na linha N: 'lexema'
-      ERRO sintatico na linha N: token inesperado 'lexema'
-      ERRO sintatico: fim de ficheiro inesperado
-      Ficheiro invalido
-      Analise concluida: ficheiro lexical e sintaticamente valido
-[ ] Politica de erro: parar no primeiro erro (sem recuperacao).
-    Decidir: erro lexical termina logo (proposta) OU devolve token de erro ao parser.
-[ ] Codigo de saida: 0 se valido, diferente de 0 se invalido
-[ ] Nome dos ficheiros: src/greenscript.l, src/greenscript.y, src/Makefile
-[ ] Gramatica de partida (ja testada: bison -Wall, 0 conflitos):
+[x] Tokens definidos pelo scanner. Declarar os mesmos nomes em greenscript.y.
+    Na gramatica abaixo, substituir os delimitadores literais pelos tokens
+    ABRE_PAR, FECHA_PAR, ABRE_CHAVETA, FECHA_CHAVETA, VIRGULA e PONTO_VIRG.
+    Nao e necessario preencher yylval.
+[x] Politica definida. Parar no primeiro erro. O scanner devolve 0 tanto
+    no erro lexical como no fim real da entrada. Consultar as duas flags.
+[ ] Confirmar mensagens com a pessoa C antes de fechar os .esp.
+    A primeira ja e emitida pelo scanner. As restantes sao propostas.
+      Erro lexical na linha N: 'lexema'
+      Erro sintático na linha N: token inesperado 'lexema'
+      Erro sintático na linha N: fim de ficheiro inesperado
+      Ficheiro inválido
+      Análise concluída: ficheiro lexical e sintaticamente válido
+[ ] Verificar codigo de saida (0 se valido, diferente de 0 se invalido).
+[ ] Implementar e verificar a gramatica de partida:
       ficheiro   : programas
       programas  : programa | programas programa
       programa   : PROGRAMA ID_ESTUFA bloco
@@ -46,6 +43,7 @@ O QUE MUDA NO SCANNER (resumo)
                  | SE '(' condicao ')' bloco
                  | SE '(' condicao ')' bloco SENAO bloco
       condicao   : HUMIDADE '(' INTEIRO ')' op expr
+      op         : MENOR | MENOR_IGUAL | MAIOR | MAIOR_IGUAL | IGUAL | DIFERENTE
       expr       : expr MAIS termo | expr MENOS termo | termo
       termo      : termo VEZES fator | fator
       fator      : INTEIRO | '(' expr ')'
@@ -54,26 +52,27 @@ O QUE MUDA NO SCANNER (resumo)
  2. PESSOA A - LEXICO, INTEGRACAO E DIAGNOSTICO
     (cotacao: 3 valores lexico/integracao + 3 valores diagnostico)
 --------------------------------------------------------------
-[ ] Adaptar src/greenscript.l:
-      - novos tokens PROGRAMA, MAIS, MENOS, VEZES
-      - regra do candidato EST-... e regra [A-Za-z0-9_]+ (sem hifen)
-      - retirar main() e os printf de tokens; fazer return TOKEN
-      - %option nounput noinput
-[ ] Passar yylval/yytext e manter yylineno (incluindo CRLF, ficheiro sem \n final)
-[ ] Tratar UTF-8 multibyte como um unico erro lexical (manter regra do TP1)
-[ ] Escrever o main(): receber o caminho na linha de comandos, abrir o ficheiro,
-    chamar yyparse(), imprimir a conclusao, devolver o codigo de saida
-[ ] Implementar yyerror(): linha + lexema, ou "fim de ficheiro"
-[ ] Distinguir claramente erro lexical de erro sintatico
-- No modo Bison, o scanner interrompe no primeiro erro lexical, define erro_lexico e devolve EOF; yyerror() deve ignorar esse EOF para nao duplicar o diagnostico.
-- O main deve considerar o ficheiro invalido sempre que erro_lexico estiver ativo, mesmo se yyparse() devolver sucesso.
-[ ] Atualizar src/Makefile (bison -d, flex, gcc) - tem de compilar de raiz
-[ ] Dar o greenscript.tab.h ao B assim que estiver pronto
+[x] Adaptar greenscript.l e devolver tokens ao BISON sem conversao numerica.
+[x] Reconhecer PROGRAMA, MAIS, MENOS e VEZES, incluindo 10-2.
+[x] Agrupar candidatos invalidos e reconhecer caracteres UTF-8 multibyte.
+[x] Usar o estado exclusivo COMENTARIO para # mesmo junto a um token.
+[x] Disponibilizar yytext, yylineno, erro_lexico e fim_ficheiro.
+[x] Parar no primeiro erro lexical e indicar linha e lexema.
+[x] Testar o scanner isoladamente.
+[ ] Implementar main() em src/main.c. Abrir o caminho recebido, chamar
+    yyparse(), fechar o ficheiro, imprimir a conclusao e devolver o estado.
+[ ] Aceitar apenas se yyparse() == 0 e erro_lexico == 0.
+[ ] Implementar yyerror(). Se erro_lexico estiver ativo, evitar duplicacao.
+    Caso contrario, indicar linha e lexema ou fim de ficheiro.
+[ ] Atualizar src/Makefile para gerar greenscript.tab.h com bison -d
+    a partir do .y da pessoa B, executar FLEX e compilar com main.c.
+[ ] Verificar compilacao de raiz e diagnosticos com o parser definitivo.
 
 --------------------------------------------------------------
  3. PESSOA B - GRAMATICA E PARSER (BISON)
     (cotacao: 5 valores gramatica + 6 valores reconhecimento sintatico)
 --------------------------------------------------------------
+[ ] Formalizar BNF/EBNF com terminais, nao terminais e simbolo inicial.
 [ ] Escrever src/greenscript.y a partir da gramatica de partida
 [ ] Declarar todos os %token de acordo com o contrato
 [ ] Garantir ZERO conflitos shift/reduce e reduce/reduce:
@@ -93,6 +92,8 @@ O QUE MUDA NO SCANNER (resumo)
     (cotacao: 3 valores testes/relatorio + apoio aos 5 da gramatica)
 --------------------------------------------------------------
 [ ] Escrever 16 ou mais ficheiros em testes/ (.gs + .esp com o resultado esperado)
+    Separar os erros lexicais por ficheiro para exercitar cada diagnostico.
+    Incluir comentarios colados a tokens e lixo depois de um programa valido.
 
     6 VALIDOS:
       [ ] programa minimo
@@ -124,7 +125,7 @@ O QUE MUDA NO SCANNER (resumo)
       - ligacao entre o analisador lexico e o sintatico
       - resumo dos testes
       - fontes/bibliotecas utilizadas
-[ ] Reescrever o README (ferramentas, compilacao, execucao, testes) - ainda diz "TP1"
+[ ] Reescrever o README (ferramentas, compilacao, execucao, testes)
 [ ] Montar o ZIP TP2_numero1_numero2_numero3.zip com: src/, testes/, README, relatorio PDF
 [ ] Verificar que compila a partir do ZIP, sem depender do TP1
 
@@ -133,7 +134,7 @@ O QUE MUDA NO SCANNER (resumo)
 --------------------------------------------------------------
 Dia 1
   - Todos: contrato comum
-  - A: scanner adaptado        B: greenscript.y
+  - A: main e diagnosticos        B: greenscript.y
   - C: esqueleto do relatorio + testes validos (nao dependem do formato dos erros)
 Dia 2
   - A + B: integrar (make + primeiros testes)
