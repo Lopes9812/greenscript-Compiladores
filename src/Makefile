@@ -3,7 +3,7 @@
 
 .PHONY: all tp2 clean
 
-all: greenscript
+all: tp2
 
 greenscript: greenscript.l
 	flex -o lex.yy.c greenscript.l

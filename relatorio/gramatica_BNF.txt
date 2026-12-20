@@ -1,0 +1,49 @@
+<file> ::= <program>
+         | <file> <program>
+
+<program> ::= PROGRAMA ID_ESTUFA <block>
+
+<block> ::= ABRE_CHAVETA <instructions> FECHA_CHAVETA
+
+<instructions> ::= <instruction>
+                 | <instructions> <instruction>
+
+<instruction> ::= <command> PONTO_VIRG
+                | REPETIR ABRE_PAR <expression> FECHA_PAR <block>
+                | SE ABRE_PAR <condition> FECHA_PAR <block> <optional_else>
+
+<command> ::= <no_arg_command> ABRE_PAR FECHA_PAR
+            | <one_expr_command> ABRE_PAR <expression> FECHA_PAR
+            | LIGAR ABRE_PAR ID_ESTUFA FECHA_PAR
+            | REGAR ABRE_PAR <expression> VIRGULA <expression> FECHA_PAR
+
+<no_arg_command> ::= DESLIGAR
+                   | ABRIR
+                   | FECHAR
+                   | PARAR
+
+<one_expr_command> ::= AQUECER
+                     | ESPERAR
+
+<optional_else> ::= ε
+                  | SENAO <block>
+
+<condition> ::= HUMIDADE ABRE_PAR INTEIRO FECHA_PAR
+                <relational_operator> <expression>
+
+<relational_operator> ::= MENOR
+                        | MENOR_IGUAL
+                        | MAIOR
+                        | MAIOR_IGUAL
+                        | IGUAL
+                        | DIFERENTE
+
+<expression> ::= <term>
+               | <expression> MAIS <term>
+               | <expression> MENOS <term>
+
+<term> ::= <factor>
+         | <term> VEZES <factor>
+
+<factor> ::= INTEIRO
+           | ABRE_PAR <expression> FECHA_PAR

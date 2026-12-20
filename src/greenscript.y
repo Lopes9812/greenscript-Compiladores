@@ -130,7 +130,7 @@ int main(int argc, char *argv[])
     yyin = fopen(argv[1], "r");
     if (yyin == NULL) {
         perror(argv[1]);
-        return 0;
+        return 1;
     }
 
     result = yyparse();
