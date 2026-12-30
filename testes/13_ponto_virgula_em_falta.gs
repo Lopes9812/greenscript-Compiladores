@@ -1,0 +1,4 @@
+PROGRAMA EST-AA13 {
+    ABRIR()
+    FECHAR();
+}

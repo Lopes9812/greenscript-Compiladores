@@ -1,0 +1,3 @@
+PROGRAMA EST-AA14 {
+    AQUECER(20+);
+}

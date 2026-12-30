@@ -1,0 +1,3 @@
+PROGRAMA EST-AA15 {
+    ABRIR();
+    FECHAR();

@@ -1,0 +1,3 @@
+PROGRAMA EST-AA12 {
+    LIGAR();
+}

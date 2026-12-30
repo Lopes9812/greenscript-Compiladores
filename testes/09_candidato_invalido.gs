@@ -1,0 +1,3 @@
+PROGRAMA EST-AA09 {
+    AQUECER(12abc);
+}

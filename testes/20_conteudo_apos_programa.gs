@@ -1,0 +1,4 @@
+PROGRAMA EST-AA20 {
+    DESLIGAR();
+}
+@

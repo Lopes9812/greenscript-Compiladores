@@ -1,0 +1,3 @@
+PROGRAMA EST-AA08 {
+    ESPERAR(012);
+}
