@@ -1,0 +1,3 @@
+PROGRAMA EST-AA01 {
+    SE (HUMIDADE(2) ! 30) { ABRIR(); }
+}

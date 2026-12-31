@@ -1,0 +1,3 @@
+PROGRAMA EST-AA01 {
+    AQUECER(3.5);
+}

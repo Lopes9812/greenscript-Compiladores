@@ -1,0 +1,4 @@
+PROGRAMA EST-AA01 {
+    ABRIR();
+    SENAO { FECHAR(); }
+}
