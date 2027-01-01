@@ -1,3 +1,0 @@
-PROGRAMA EST-AA01 {
-    SE (HUMIDADE(1 + 1) < 30) { ABRIR(); }
-}

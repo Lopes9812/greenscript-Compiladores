@@ -1,3 +1,0 @@
-PROGRAMA EST-AA01 {
-    ESPERAR(12abc);
-}

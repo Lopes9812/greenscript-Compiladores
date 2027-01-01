@@ -1,4 +1,0 @@
-PROGRAMA EST-AA01 {
-    ABRIR();
-}
-@

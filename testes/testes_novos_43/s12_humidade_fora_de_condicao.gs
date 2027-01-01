@@ -1,3 +1,0 @@
-PROGRAMA EST-AA01 {
-    HUMIDADE(2);
-}

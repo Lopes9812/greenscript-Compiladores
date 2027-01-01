@@ -1,4 +1,0 @@
-PROGRAMA EST-AA01 {
-    ESPERAR(5 @ 2);
-    LIGAR();
-}

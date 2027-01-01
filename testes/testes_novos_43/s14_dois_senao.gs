@@ -1,3 +1,0 @@
-PROGRAMA EST-AA01 {
-    SE (HUMIDADE(1) < 30) { ABRIR(); } SENAO { FECHAR(); } SENAO { PARAR(); }
-}

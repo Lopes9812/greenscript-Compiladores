@@ -1,3 +1,0 @@
-PROGRAMA EST-AA01 {
-    REPETIR(2) { ABRIR(); };
-}

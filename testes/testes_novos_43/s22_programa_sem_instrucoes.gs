@@ -1,1 +1,0 @@
-PROGRAMA EST-AA01 { }
